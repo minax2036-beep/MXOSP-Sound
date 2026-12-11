@@ -95,3 +95,10 @@ button { cursor: pointer; }
 .bottom-bar b { color: #a78be0; }
 @media (max-width: 1050px) { .workspace { grid-template-columns: 160px minmax(380px,1fr); }.mixer-panel { display: none; }.brand { min-width: 170px; }.topbar { gap: 12px; } }
 @media (max-height: 650px) { .main-column { grid-template-rows: minmax(170px,1fr) minmax(150px,.8fr); }.mixer-master { height: 170px; }.fader-track { height: 105px; }.meter { height: 115px; } }
+
+/* Piano Roll note editing */
+.piano-grid { cursor: crosshair; touch-action: none; }
+.piano-grid .note { cursor: grab; z-index: 2; user-select: none; }
+.piano-grid .note:active { cursor: grabbing; }
+.piano-grid .note:hover { filter: brightness(1.2); }
+#pianoStatus { color: #bda4f1; }
