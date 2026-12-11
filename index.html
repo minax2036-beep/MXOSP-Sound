@@ -71,15 +71,11 @@
           <div class="panel-heading"><div class="heading-title">Piano Roll <span class="panel-subtitle">Pattern 1</span></div><div class="panel-tools"><select aria-label="Snap"><option>Snap: 1/4</option><option>Snap: 1/8</option><option>Snap: 1/16</option></select><button class="tool-button">−</button><button class="tool-button">＋</button></div></div>
           <div class="piano-content">
             <div class="piano-keys"><div>C5</div><div>B4</div><div>A4</div><div>G4</div><div>F4</div><div>E4</div><div>D4</div><div>C4</div></div>
-            <div class="piano-grid" id="pianoGrid">
+            <div class="piano-grid" id="pianoGrid" aria-label="Piano Roll 音符配置エリア">
               <div class="piano-grid-lines"></div>
-              <div class="note note-purple" style="left:3%;top:12.5%;width:11%"></div>
-              <div class="note note-purple" style="left:16%;top:37.5%;width:11%"></div>
-              <div class="note note-purple" style="left:29%;top:25%;width:11%"></div>
-              <div class="note note-purple" style="left:42%;top:50%;width:11%"></div>
             </div>
           </div>
-          <div class="piano-footer"><span>右クリックまたはドラッグで編集（準備中）</span><span>Velocity ▰▰▰▰▰</span></div>
+          <div class="piano-footer"><span id="pianoStatus">左クリックで追加・ドラッグで移動・右クリックで削除</span><span>Velocity ▰▰▰▰▰</span></div>
         </section>
       </section>
 
