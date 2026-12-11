@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191f">
+  <meta name="description" content="MXOSP Sound - Browser-based digital audio workstation">
+  <title>MXOSP Sound</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MXOSP Sound home">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">MXOSP <b>Sound</b><small> DIGITAL AUDIO WORKSTATION</small></span>
+      </a>
+      <div class="transport">
+        <button class="transport-button" id="stopButton" title="Stop">■</button>
+        <button class="transport-button play-button" id="playButton" title="Play">▶</button>
+        <button class="transport-button" id="recordButton" title="Record">●</button>
+        <div class="transport-divider"></div>
+        <label class="tempo-control">BPM <input id="tempoInput" type="number" min="30" max="300" value="120"></label>
+        <label class="tempo-control">拍子 <select id="timeSignature"><option>4/4</option><option>3/4</option><option>6/8</option></select></label>
+        <span class="time-display" id="timeDisplay">00:00:00</span>
+      </div>
+      <div class="top-actions">
+        <span class="save-status" id="saveStatus">未保存</span>
+        <button class="primary-button" id="saveButton">保存</button>
+        <button class="icon-button" id="settingsButton" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="browser-panel panel">
+        <div class="panel-heading"><span>ブラウザー</span><button class="subtle-button" title="Close">−</button></div>
+        <div class="browser-search"><span>⌕</span><input type="search" placeholder="音源・サンプルを検索"></div>
+        <div class="browser-section">
+          <div class="browser-category active"><span>▸</span> すべての音源</div>
+          <div class="browser-category"><span>▸</span> Synthesizer</div>
+          <div class="browser-category"><span>▸</span> Drums</div>
+          <div class="browser-category"><span>▸</span> Piano</div>
+          <div class="browser-category"><span>▸</span> Samples</div>
+          <div class="browser-category"><span>▸</span> Effects</div>
+        </div>
+        <div class="browser-footer">MXOSP SOUND <span>v0.1.0</span></div>
+      </aside>
+
+      <section class="main-column">
+        <section class="playlist-panel panel">
+          <div class="panel-heading">
+            <div class="heading-title">Playlist <span class="panel-subtitle">Arrangement</span></div>
+            <div class="panel-tools"><button class="tool-button active">✥ 選択</button><button class="tool-button">✎ 描画</button><button class="tool-button">⌫ 削除</button></div>
+          </div>
+          <div class="playlist-scroll">
+            <div class="timeline">
+              <div class="track-label-spacer"></div>
+              <div class="bar-numbers"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            </div>
+            <div class="track-row"><div class="track-label"><span class="track-color color-purple"></span><span>Track 1</span><button>⋯</button></div><div class="track-lane"><div class="clip clip-purple" style="left:0%;width:24.8%">Pattern 1</div></div></div>
+            <div class="track-row"><div class="track-label"><span class="track-color color-orange"></span><span>Drums</span><button>⋯</button></div><div class="track-lane"><div class="clip clip-orange" style="left:25%;width:24.8%">Beat 01</div></div></div>
+            <div class="track-row"><div class="track-label"><span class="track-color color-blue"></span><span>Piano</span><button>⋯</button></div><div class="track-lane"><div class="clip clip-blue" style="left:0%;width:49.8%">Piano melody</div></div></div>
+            <div class="track-row"><div class="track-label"><span class="track-color color-green"></span><span>Bass</span><button>⋯</button></div><div class="track-lane"></div></div>
+            <div class="track-row"><div class="track-label"><span class="track-color color-pink"></span><span>Track 5</span><button>⋯</button></div><div class="track-lane"></div></div>
+            <div class="playhead" id="playhead"></div>
+          </div>
+          <div class="playlist-status"><span>● Arrangement</span><span>小節 1 - 8</span></div>
+        </section>
+
+        <section class="piano-panel panel">
+          <div class="panel-heading"><div class="heading-title">Piano Roll <span class="panel-subtitle">Pattern 1</span></div><div class="panel-tools"><select aria-label="Snap"><option>Snap: 1/4</option><option>Snap: 1/8</option><option>Snap: 1/16</option></select><button class="tool-button">−</button><button class="tool-button">＋</button></div></div>
+          <div class="piano-content">
+            <div class="piano-keys"><div>C5</div><div>B4</div><div>A4</div><div>G4</div><div>F4</div><div>E4</div><div>D4</div><div>C4</div></div>
+            <div class="piano-grid" id="pianoGrid">
+              <div class="piano-grid-lines"></div>
+              <div class="note note-purple" style="left:3%;top:12.5%;width:11%"></div>
+              <div class="note note-purple" style="left:16%;top:37.5%;width:11%"></div>
+              <div class="note note-purple" style="left:29%;top:25%;width:11%"></div>
+              <div class="note note-purple" style="left:42%;top:50%;width:11%"></div>
+            </div>
+          </div>
+          <div class="piano-footer"><span>右クリックまたはドラッグで編集（準備中）</span><span>Velocity ▰▰▰▰▰</span></div>
+        </section>
+      </section>
+
+      <aside class="mixer-panel panel">
+        <div class="panel-heading"><span>Mixer</span><button class="subtle-button">＋</button></div>
+        <div class="mixer-master">
+          <div class="meter"><span></span></div>
+          <div class="fader-area"><div class="fader-track"><div class="fader-knob"></div></div><span>MASTER</span></div>
+          <div class="master-value">0.0 dB</div>
+        </div>
+        <div class="mixer-channel-list">
+          <div class="mixer-channel"><span class="channel-dot color-purple"></span><span>Insert 1</span><div class="mini-meter"><i></i></div></div>
+          <div class="mixer-channel"><span class="channel-dot color-orange"></span><span>Insert 2</span><div class="mini-meter"><i></i></div></div>
+          <div class="mixer-channel"><span class="channel-dot color-blue"></span><span>Insert 3</span><div class="mini-meter"><i></i></div></div>
+          <div class="mixer-channel"><span class="channel-dot color-green"></span><span>Insert 4</span><div class="mini-meter"><i></i></div></div>
+        </div>
+        <div class="effects-area"><div class="effects-title">EFFECTS <button>＋</button></div><div class="effect-slot">＋ Add effect</div><div class="effect-slot">＋ Add effect</div></div>
+      </aside>
+    </main>
+    <footer class="bottom-bar"><span>準備完了</span><span>MXOSP Sound <b>·</b> Browser DAW</span><span>Audio Engine: 未接続</span></footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
